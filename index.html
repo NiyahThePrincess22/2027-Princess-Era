@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Her Soft Era ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ee;--card:#fff8fb;--pink:#e83e8c;--berry:#7a1f4b;--cocoa:#5a3426;--gold:#c9963b;--line:#f7b9d2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Quicksand,sans-serif;font-weight:500;background:var(--bg) radial-gradient(#fbc4da 2px,transparent 2px) 0 0/26px 26px;color:var(--cocoa)}
+header{text-align:center;padding:28px 16px 8px}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--berry);margin:0}
+h1{font-size:2.6rem}h2{font-size:1.5rem;margin-bottom:8px}
+h3{margin:14px 0 6px;color:var(--pink);font-size:1rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav a{background:var(--berry);color:#fff;border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:.85rem}
+main{columns:2 320px;column-gap:18px;max-width:1100px;margin:auto;padding:12px}
+section{break-inside:avoid;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:20px;margin-bottom:18px;box-shadow:6px 6px 0 var(--pink)}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+li span{flex:1}li input:checked+span{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex:none}
+input,select,textarea,button{font:inherit;color:var(--cocoa)}
+input:not([type=checkbox]),select,textarea{border:2px solid var(--line);border-radius:12px;padding:7px 10px;background:#fff;min-width:0;max-width:100%}
+textarea{width:100%;min-height:80px}
+button{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.x{background:none;color:var(--pink);padding:0 4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row input{flex:1}
+progress{width:100%;height:12px;accent-color:var(--pink)}
+.big{font-size:2rem;font-weight:700;color:var(--berry)}
+blockquote{margin:0;border-left:4px solid var(--gold);padding-left:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Her Soft Era</h1>
+  <p id="today"></p>
+</header>
+<nav>
+  <a href="#edu">Certs</a><a href="#faith">Faith</a><a href="#nurse">Nursing</a><a href="#money">Money</a><a href="#glow">Glow</a><a href="#clean">Cleaning</a>
+</nav>
+<main>
+<section id="edu">
+  <h2>Education 📚</h2>
+  <h3>TS-C certification</h3><div data-list="tsc"></div>
+  <h3>CNA certification</h3><div data-list="cna"></div>
+  <h3>Other certifications</h3><div data-list="certs"></div>
+</section>
+
+<section id="faith">
+  <h2>Faith ✝️</h2>
+  <blockquote>“I can do all things through Christ which strengtheneth me.” Philippians 4:13 (KJV)</blockquote>
+  <h3>Daily Bible reading</h3>
+  <label><input type="checkbox" id="read"> I read today’s goal:</label>
+  <input data-save="goal" value="1 chapter a day" aria-label="Reading goal">
+  <p><span class="big" id="streak">0</span> day streak 🔥</p>
+  <h3>Bible study</h3><div data-list="study"></div>
+  <h3>Prayer journal</h3><textarea data-save="prayer" placeholder="Prayers, gratitude, what God is showing you…"></textarea>
+</section>
+
+<section id="nurse">
+  <h2>Nursing school journey 🩺</h2>
+  <div data-list="nurse"></div>
+  <h3>Next exam or deadline</h3>
+  <input type="date" data-save="exam" aria-label="Exam date"> <b id="count"></b>
+  <h3>Notes</h3><textarea data-save="notes" placeholder="Schools, requirements, application dates…"></textarea>
+</section>
+
+<section id="money">
+  <h2>Money &amp; finances 💸</h2>
+  <div class="big" id="bal">$0.00</div><p id="totals"></p>
+  <form id="tx" class="row">
+    <input id="desc" placeholder="What was it?" required>
+    <input id="amt" type="number" step="0.01" min="0.01" placeholder="Amount" required>
+    <select id="type"><option value="-1">Spent</option><option value="1">Earned</option></select>
+    <button>Add</button>
+  </form>
+  <ul id="txs"></ul>
+  <h3>Savings goal</h3>
+  <div class="row"><input type="number" data-save="saved" placeholder="Saved so far"><input type="number" data-save="target" placeholder="Goal"></div>
+  <progress id="savebar" max="100" value="0"></progress>
+</section>
+
+<section id="glow">
+  <h2>Skincare &amp; wellness 🧴</h2>
+  <h3>Morning</h3><div data-list="am" data-daily></div>
+  <h3>Night</h3><div data-list="pm" data-daily></div>
+  <p><small>Add one new active at a time and patch test. Stop if it burns or peels. A dermatologist can confirm what’s causing dark spots. Skip retinoids if pregnant or trying.</small></p>
+  <h3>Wellness today</h3><div data-list="well" data-daily></div>
+</section>
+
+<section id="clean">
+  <h2>Weekly cleaning 🧽</h2>
+  <div data-list="week" data-weekly></div>
+</section>
+</main>
+
+<script>
+const defaults={
+ tsc:["Confirm eligibility requirements","Get a study guide","Take practice tests","Schedule the exam","Pass! 🎉"],
+ cna:["Enroll in a state-approved program","Finish class and clinical hours","Practice skills checkoffs","Pass written and skills exams","Confirm I’m on the state registry"],
+ certs:["CPR / BLS"],
+ study:["Pick a book (start with John)","Read and highlight","Write one takeaway","Pray over it"],
+ nurse:["Finish prerequisite courses","Check GPA requirements","Take TEAS or HESI if required","Research programs","Apply for FAFSA and scholarships","Submit applications"],
+ am:["Gentle cleanser","Vitamin C serum","Niacinamide moisturizer","Tinted SPF 30+ with iron oxides (reapply every 2 hrs outside)"],
+ pm:["Remove makeup / sunscreen","Gentle cleanser","Azelaic acid (or adapalene a few nights a week)","Moisturizer"],
+ well:["Drink water","Move my body","Sleep 7–9 hours","Journal or rest"],
+ week:["Mon: bathroom","Tue: kitchen and fridge","Wed: laundry","Thu: floors","Fri: desk and dusting","Sat: bedding and closet","Sun: reset and trash"]
+};
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem("softEra"))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("softEra",JSON.stringify(S))}catch(e){}};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const now=new Date(),today=key(now);
+const monday=new Date(now);monday.setDate(now.getDate()-(now.getDay()+6)%7);
+$("today").textContent=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+
+document.querySelectorAll("[data-list]").forEach(box=>{
+ const k=box.dataset.list;
+ S[k]=S[k]||defaults[k].map(t=>({t,done:false}));
+ const stamp="daily" in box.dataset?today:"weekly" in box.dataset?key(monday):null;
+ if(stamp&&S[k+"At"]!==stamp){S[k].forEach(i=>i.done=false);S[k+"At"]=stamp}
+ const ul=el("ul"),input=el("input",{placeholder:"Add your own"});
+ const draw=()=>ul.replaceChildren(...S[k].map((i,n)=>el("li",{},
+  el("input",{type:"checkbox",checked:i.done,onchange:e=>{i.done=e.target.checked;save()}}),
+  el("span",{textContent:i.t}),
+  el("button",{className:"x",textContent:"✕",title:"Remove",onclick:()=>{S[k].splice(n,1);save();draw()}}))));
+ const add=()=>{if(input.value.trim()){S[k].push({t:input.value.trim(),done:false});input.value="";save();draw()}};
+ input.onkeydown=e=>{if(e.key==="Enter")add()};
+ box.append(ul,el("div",{className:"row"},input,el("button",{textContent:"Add",onclick:add})));
+ draw();
+});
+
+document.querySelectorAll("[data-save]").forEach(f=>{
+ const k=f.dataset.save;if(S[k]!==undefined)f.value=S[k];
+ f.oninput=()=>{S[k]=f.value;save();extras()};
+});
+
+S.reads=S.reads||[];
+function streak(){let d=new Date(),n=0;if(!S.reads.includes(today))d.setDate(d.getDate()-1);while(S.reads.includes(key(d))){n++;d.setDate(d.getDate()-1)}$("streak").textContent=n}
+$("read").checked=S.reads.includes(today);
+$("read").onchange=e=>{S.reads=S.reads.filter(x=>x!==today);if(e.target.checked)S.reads.push(today);save();streak()};
+
+S.tx=S.tx||[];
+const usd=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+function money(){
+ const sum=s=>S.tx.filter(t=>Math.sign(t.a)===s).reduce((x,t)=>x+t.a,0);
+ $("bal").textContent=usd(sum(1)+sum(-1));
+ $("totals").textContent="Earned "+usd(sum(1))+" | Spent "+usd(-sum(-1));
+ $("txs").replaceChildren(...S.tx.map((t,n)=>el("li",{},el("span",{textContent:t.d}),el("b",{textContent:usd(t.a)}),
+  el("button",{className:"x",textContent:"✕",title:"Remove",onclick:()=>{S.tx.splice(n,1);save();money()}}))).reverse());
+}
+$("tx").onsubmit=e=>{e.preventDefault();S.tx.push({d:$("desc").value,a:Number($("amt").value)*Number($("type").value)});e.target.reset();save();money()};
+
+function extras(){
+ $("savebar").value=S.target>0?Math.min(100,S.saved/S.target*100):0;
+ const days=S.exam?Math.round((new Date(S.exam+"T00:00")-new Date(today+"T00:00"))/864e5):null;
+ $("count").textContent=days===null?"":days<0?"Date passed":days+" days to go";
+}
+streak();money();extras();save();
+</script>
+</body>
+</html>
