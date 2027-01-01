@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Princess Era ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ee;--card:#fff8fb;--pink:#e83e8c;--berry:#7a1f4b;--cocoa:#5a3426;--gold:#c9963b;--line:#f7b9d2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Quicksand,sans-serif;font-weight:500;background:var(--bg) radial-gradient(#fbc4da 2px,transparent 2px) 0 0/26px 26px;color:var(--cocoa)}
+header{text-align:center;padding:28px 16px 8px}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--berry);margin:0}
+h1{font-size:2.6rem}h2{font-size:1.5rem;margin-bottom:8px}
+h3{margin:14px 0 6px;color:var(--pink);font-size:1rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav a{background:var(--berry);color:#fff;border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:.85rem}
+main{columns:2 320px;column-gap:18px;max-width:1100px;margin:auto;padding:12px}
+section{break-inside:avoid;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:20px;margin-bottom:18px;box-shadow:6px 6px 0 var(--pink)}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+li span{flex:1}li input:checked+span{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px;flex:none}
+input,select,textarea,button{font:inherit;color:var(--cocoa)}
+input:not([type=checkbox]),select,textarea{border:2px solid var(--line);border-radius:12px;padding:7px 10px;background:#fff;min-width:0;max-width:100%}
+textarea{width:100%;min-height:80px}
+button{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.x{background:none;color:var(--pink);padding:0 4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row input{flex:1}
+progress{width:100%;height:12px;accent-color:var(--pink)}
+.big{font-size:2rem;font-weight:700;color:var(--berry)}
+blockquote{margin:0;border-left:4px solid var(--gold);padding-left:10px}
+
+/* glitter folder theme */
+:root{--bg:#fff0f6;--card:#fff;--line:#ffd0e2;--pink:#e84f94;--berry:#a3245f}
+body{background:radial-gradient(#ffb3d1 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#fff 3px,transparent 4px) 17px 11px/46px 46px,linear-gradient(160deg,#fff,#ffdcea 50%,#fff5fa);background-attachment:fixed}
+.wrap{max-width:900px;margin:auto;padding:0 12px}
+header{background:#ffffffd9;border:3px solid #fff;border-radius:28px;box-shadow:0 0 0 3px var(--line),0 10px 30px #e84f9433;margin-top:16px}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);background:linear-gradient(100deg,#c2296f 20%,#ff9cc6 40%,#fff 50%,#ff6fab 60%,#b81f66 85%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;line-height:1.5}
+@keyframes shine{to{background-position:250% 0}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+#vision{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:18px;margin-bottom:10px}
+#vision:not([src]){display:none}
+.pick{display:inline-block;border:2px dashed var(--pink);border-radius:14px;padding:8px 14px;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 12px;padding:34px 0 16px}
+nav a{position:relative;border-radius:4px 16px 16px 16px;background:radial-gradient(#fff 1px,transparent 2px) 0 0/11px 11px,linear-gradient(145deg,#ffc4dc,#ff9ac2);color:var(--berry);text-align:center;padding:22px 8px 14px;box-shadow:0 7px 0 #ee7fae}
+nav a::before{content:"✨";position:absolute;left:0;top:-14px;width:48%;height:15px;font-size:.7rem;background:#ffc4dc;border-radius:12px 12px 0 0}
+nav b,nav small{display:block;background:#fff;border-radius:6px;padding:4px;margin-top:3px}
+main{columns:1;padding:0}
+main section:not(:target){display:none}
+section,.panel{background:#fffffff0;border:3px solid var(--line);border-radius:26px;padding:20px;margin-bottom:18px;box-shadow:0 8px 24px #e84f9426;scroll-margin-top:12px}
+#hello{font-size:1.5rem;font-weight:700;color:var(--berry);margin:6px}
+#clock{font-size:1.2rem;margin:4px}
+input[type=range]{width:100%;accent-color:var(--pink);padding:0;border:0}
+.goal{padding:8px 0;border-bottom:1px dashed var(--line)}
+.goal div{display:flex;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img id="vision" alt="My vision board">
+  <h1>2027 Princess Era</h1>
+  <label class="pick">🎀 Add my vision board photo<input type="file" id="photo" accept="image/*" hidden></label>
+  <p id="hello"></p>
+  <p id="clock"></p>
+  <p id="today"></p>
+</header>
+<div class="panel"><h2>Progress tracker 🌸</h2>
+<p id="overall"></p><progress id="allbar" max="100" value="0" aria-label="Checklist progress"></progress>
+<h3>My goals (slide to update)</h3><div id="goals"></div>
+<div class="row"><input id="newgoal" placeholder="Add a goal"><button id="addgoal">Add</button></div></div>
+<nav>
+  <a href="#edu"><b>📚 Certs</b><small>Open</small></a>
+  <a href="#faith"><b>✝️ Faith</b><small>Open</small></a>
+  <a href="#nurse"><b>🩺 Nursing</b><small>Open</small></a>
+  <a href="#money"><b>💸 Money</b><small>Open</small></a>
+  <a href="#glow"><b>🧴 Glow</b><small>Open</small></a>
+  <a href="#clean"><b>🧽 Cleaning</b><small>Open</small></a>
+</nav>
+<main>
+<section id="edu">
+  <h2>Education 📚</h2>
+  <h3>TS-C certification</h3><div data-list="tsc"></div>
+  <h3>CNA certification</h3><div data-list="cna"></div>
+  <h3>Other certifications</h3><div data-list="certs"></div>
+</section>
+
+<section id="faith">
+  <h2>Faith ✝️</h2>
+  <blockquote>“I can do all things through Christ which strengtheneth me.” Philippians 4:13 (KJV)</blockquote>
+  <h3>Daily Bible reading</h3>
+  <label><input type="checkbox" id="read"> I read today’s goal:</label>
+  <input data-save="goal" value="1 chapter a day" aria-label="Reading goal">
+  <p><span class="big" id="streak">0</span> day streak 🔥</p>
+  <h3>Bible study</h3><div data-list="study"></div>
+  <h3>Prayer journal</h3><textarea data-save="prayer" placeholder="Prayers, gratitude, what God is showing you…"></textarea>
+</section>
+
+<section id="nurse">
+  <h2>Nursing school journey 🩺</h2>
+  <div data-list="nurse"></div>
+  <h3>Next exam or deadline</h3>
+  <input type="date" data-save="exam" aria-label="Exam date"> <b id="count"></b>
+  <h3>Notes</h3><textarea data-save="notes" placeholder="Schools, requirements, application dates…"></textarea>
+</section>
+
+<section id="money">
+  <h2>Money &amp; finances 💸</h2>
+  <div class="big" id="bal">$0.00</div><p id="totals"></p>
+  <form id="tx" class="row">
+    <input id="desc" placeholder="What was it?" required>
+    <input id="amt" type="number" step="0.01" min="0.01" placeholder="Amount" required>
+    <select id="type"><option value="-1">Spent</option><option value="1">Earned</option></select>
+    <button>Add</button>
+  </form>
+  <ul id="txs"></ul>
+  <h3>Savings goal</h3>
+  <div class="row"><input type="number" data-save="saved" placeholder="Saved so far"><input type="number" data-save="target" placeholder="Goal"></div>
+  <progress id="savebar" max="100" value="0"></progress>
+</section>
+
+<section id="glow">
+  <h2>Skincare &amp; wellness 🧴</h2>
+  <h3>Morning</h3><div data-list="am" data-daily></div>
+  <h3>Night</h3><div data-list="pm" data-daily></div>
+  <p><small>Add one new active at a time and patch test. Stop if it burns or peels. A dermatologist can confirm what’s causing dark spots. Skip retinoids if pregnant or trying.</small></p>
+  <h3>Wellness today</h3><div data-list="well" data-daily></div>
+</section>
+
+<section id="clean">
+  <h2>Weekly cleaning 🧽</h2>
+  <div data-list="week" data-weekly></div>
+</section>
+</main>
+<div class="panel"><h2>Daily habits 💗</h2><div data-list="habits" data-daily></div></div>
+<div class="panel"><h2>Top priorities ⭐</h2><div data-list="top"></div></div>
+</div>
+
+<script>
+const defaults={
+ habits:["Pray","Read my Bible","Study 30 minutes","Skincare AM and PM"],
+ top:["Study for TS-C","Work on CNA steps"],
+ tsc:["Confirm eligibility requirements","Get a study guide","Take practice tests","Schedule the exam","Pass! 🎉"],
+ cna:["Enroll in a state-approved program","Finish class and clinical hours","Practice skills checkoffs","Pass written and skills exams","Confirm I’m on the state registry"],
+ certs:["CPR / BLS"],
+ study:["Pick a book (start with John)","Read and highlight","Write one takeaway","Pray over it"],
+ nurse:["Finish prerequisite courses","Check GPA requirements","Take TEAS or HESI if required","Research programs","Apply for FAFSA and scholarships","Submit applications"],
+ am:["Gentle cleanser","Vitamin C serum","Niacinamide moisturizer","Tinted SPF 30+ with iron oxides (reapply every 2 hrs outside)"],
+ pm:["Remove makeup / sunscreen","Gentle cleanser","Azelaic acid (or adapalene a few nights a week)","Moisturizer"],
+ well:["Drink water","Move my body","Sleep 7–9 hours","Journal or rest"],
+ week:["Mon: bathroom","Tue: kitchen and fridge","Wed: laundry","Thu: floors","Fri: desk and dusting","Sat: bedding and closet","Sun: reset and trash"]
+};
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem("softEra"))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("softEra",JSON.stringify(S))}catch(e){}};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const now=new Date(),today=key(now);
+const monday=new Date(now);monday.setDate(now.getDate()-(now.getDay()+6)%7);
+$("today").textContent=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+
+document.querySelectorAll("[data-list]").forEach(box=>{
+ const k=box.dataset.list;
+ S[k]=S[k]||defaults[k].map(t=>({t,done:false}));
+ const stamp="daily" in box.dataset?today:"weekly" in box.dataset?key(monday):null;
+ if(stamp&&S[k+"At"]!==stamp){S[k].forEach(i=>i.done=false);S[k+"At"]=stamp}
+ const ul=el("ul"),input=el("input",{placeholder:"Add your own"});
+ const draw=()=>ul.replaceChildren(...S[k].map((i,n)=>el("li",{},
+  el("input",{type:"checkbox",checked:i.done,onchange:e=>{i.done=e.target.checked;save()}}),
+  el("span",{textContent:i.t}),
+  el("button",{className:"x",textContent:"✕",title:"Remove",onclick:()=>{S[k].splice(n,1);save();draw()}}))));
+ const add=()=>{if(input.value.trim()){S[k].push({t:input.value.trim(),done:false});input.value="";save();draw()}};
+ input.onkeydown=e=>{if(e.key==="Enter")add()};
+ box.append(ul,el("div",{className:"row"},input,el("button",{textContent:"Add",onclick:add})));
+ draw();
+});
+
+document.querySelectorAll("[data-save]").forEach(f=>{
+ const k=f.dataset.save;if(S[k]!==undefined)f.value=S[k];
+ f.oninput=()=>{S[k]=f.value;save();extras()};
+});
+
+S.reads=S.reads||[];
+function streak(){let d=new Date(),n=0;if(!S.reads.includes(today))d.setDate(d.getDate()-1);while(S.reads.includes(key(d))){n++;d.setDate(d.getDate()-1)}$("streak").textContent=n}
+$("read").checked=S.reads.includes(today);
+$("read").onchange=e=>{S.reads=S.reads.filter(x=>x!==today);if(e.target.checked)S.reads.push(today);save();streak()};
+
+S.tx=S.tx||[];
+const usd=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+function money(){
+ const sum=s=>S.tx.filter(t=>Math.sign(t.a)===s).reduce((x,t)=>x+t.a,0);
+ $("bal").textContent=usd(sum(1)+sum(-1));
+ $("totals").textContent="Earned "+usd(sum(1))+" | Spent "+usd(-sum(-1));
+ $("txs").replaceChildren(...S.tx.map((t,n)=>el("li",{},el("span",{textContent:t.d}),el("b",{textContent:usd(t.a)}),
+  el("button",{className:"x",textContent:"✕",title:"Remove",onclick:()=>{S.tx.splice(n,1);save();money()}}))).reverse());
+}
+$("tx").onsubmit=e=>{e.preventDefault();S.tx.push({d:$("desc").value,a:Number($("amt").value)*Number($("type").value)});e.target.reset();save();money()};
+
+function extras(){
+ $("savebar").value=S.target>0?Math.min(100,S.saved/S.target*100):0;
+ const days=S.exam?Math.round((new Date(S.exam+"T00:00")-new Date(today+"T00:00"))/864e5):null;
+ $("count").textContent=days===null?"":days<0?"Date passed":days+" days to go";
+}
+streak();money();extras();save();
+function counts(){document.querySelectorAll("nav a").forEach(a=>{const c=[...document.querySelectorAll(a.hash+" li input[type=checkbox]")];a.querySelector("small").textContent=c.length?c.filter(x=>x.checked).length+"/"+c.length+" done":"Open"})}
+["click","change","keyup"].forEach(v=>document.addEventListener(v,()=>setTimeout(counts)));
+if(S.photo)$("vision").src=S.photo;
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const r=Math.min(1,900/img.width),c=el("canvas",{width:img.width*r,height:img.height*r});c.getContext("2d").drawImage(img,0,0,c.width,c.height);S.photo=c.toDataURL("image/jpeg",.8);$("vision").src=S.photo;save()};img.src=URL.createObjectURL(f)};
+counts();
+
+function tick(){const d=new Date(),hr=d.getHours();
+$("hello").textContent=(hr>=5&&hr<12?"Good morning":hr>=12&&hr<17?"Good afternoon":hr>=17?"Good evening":"Hello")+", Aniyah 💕";
+$("clock").textContent=d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+$("today").textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})}
+tick();setInterval(tick,1000);
+function overall(){const c=[...document.querySelectorAll("[data-list] li input[type=checkbox]")],d=c.filter(x=>x.checked).length,pc=c.length?Math.round(d/c.length*100):0;
+$("allbar").value=pc;$("overall").textContent="Checklists: "+d+" of "+c.length+" done ("+pc+"%)"}
+["click","change","keyup"].forEach(v=>document.addEventListener(v,()=>setTimeout(overall)));
+S.goals=S.goals||[{t:"TS-C certification",p:0},{t:"CNA certification",p:0},{t:"Nursing school",p:0}];
+function goals(){$("goals").replaceChildren(...S.goals.map((g,n)=>{
+const pc=el("b",{textContent:g.p+"%"+(g.p==100?" 🎉":"")});
+const r=el("input",{type:"range",min:0,max:100,step:5,value:g.p,ariaLabel:g.t,oninput:e=>{g.p=Number(e.target.value);pc.textContent=g.p+"%"+(g.p==100?" 🎉":"");save()}});
+const x=el("button",{className:"x",textContent:"✕",title:"Remove",onclick:()=>{S.goals.splice(n,1);save();goals()}});
+return el("div",{className:"goal"},el("div",{},el("span",{textContent:g.t}),pc,x),r)}))}
+$("addgoal").onclick=()=>{const t=$("newgoal").value.trim();if(t){S.goals.push({t,p:0});$("newgoal").value="";save();goals()}};
+goals();overall();
+</script>
+</body>
+</html>
